@@ -132,7 +132,7 @@ body{
 
 .cards{
   display:grid;
-  grid-template-columns:repeat(3,260px);
+  grid-template-columns:repeat(4,260px);
   gap:22px;
   justify-content:center;
   margin-top:25px;
@@ -713,6 +713,7 @@ select:focus{
     justify-content:flex-start;
   }
 }
+#temporaryTransferPaper .info-table th,#temporaryTransferPaper .info-table td{font-size:11.5px;padding:4px 6px;height:23px;}
 </style>
 </head>
 
@@ -765,6 +766,7 @@ select:focus{
         <p>التنازل عن الجلسات المتبقية وتحويلها إلى مستفيد آخر.</p>
       </div>
 
+      <div class="card" onclick="openForm('temporaryTransfer')"><div class="icon">⏳</div><h3>استمارة تحويل عدد محدد من الجلسات مؤقتاً</h3><h4>Temporary Session Transfer</h4><p>تحويل جلسات محددة إلى أخصائي بديل مؤقتاً.</p></div>
     </div>
   </div>
 
@@ -839,6 +841,7 @@ select:focus{
           <input type="number" min="0" id="usedSessions" oninput="updateForm()">
         </div>
 
+        <div class="field temporary-transfer-field"><label>عدد الجلسات المطلوب تحويلها مؤقتاً</label><input type="number" min="1" step="1" id="temporaryCount" oninput="updateForm()"><small id="temporaryError" style="color:#b91c1c"></small></div>
         <div class="field">
           <label>المبلغ المدفوع</label>
           <input type="number" min="0" id="paidAmount" oninput="updateForm()">
@@ -1242,6 +1245,129 @@ select:focus{
         </div>
       </div>
 
+      <!-- نموذج التحويل إلى أخصائي آخر -->
+
+      <div id="temporaryTransferPaper" class="form-paper hidden">
+
+        <div class="paper-head">
+          <img src="logo.png" class="paper-logo" alt="شعار مركز عكاز">
+
+          <div class="paper-title">
+            <h2>استمارة تحويل عدد محدد من الجلسات مؤقتاً</h2>
+          </div>
+
+          <div class="paper-head-space"></div>
+        </div>
+
+        <div class="form-content">
+
+          <table class="info-table">
+            <tr>
+              <th>اسم المريض</th>
+              <td class="value" id="qPatientName">—</td>
+            </tr>
+
+            <tr>
+              <th>رقم الهوية الوطنية للمريض</th>
+              <td id="qNationalId">—</td>
+            </tr>
+
+            <tr>
+              <th>رقم الملف الطبي</th>
+              <td id="qFileNo">—</td>
+            </tr>
+
+            <tr>
+              <th>رقم جوال التواصل</th>
+              <td id="qPhone">—</td>
+            </tr>
+
+            <tr>
+              <th>تاريخ الطلب</th>
+              <td id="qDate">—</td>
+            </tr>
+          </table>
+
+          <div class="reason-title">
+            - سبب طلب تحويل الجلسات:
+          </div>
+
+          <div class="lines"></div>
+          <div class="lines"></div>
+          <div class="lines"></div>
+          <div class="lines"></div>
+
+          <table class="info-table">
+            <tr>
+              <th>اسم الخدمة</th>
+              <td id="qServiceName">—</td>
+            </tr>
+
+            <tr>
+              <th>رقم الفاتورة</th>
+              <td id="qInvoiceNo">—</td>
+            </tr>
+
+            <tr>
+              <th>عدد الجلسات في البرنامج</th>
+              <td id="qTotalSessions">0</td>
+            </tr>
+
+            <tr>
+              <th>عدد الجلسات المستنفدة مع الأخصائي الأساسي</th>
+              <td id="qUsedSessions">0</td>
+            </tr>
+
+            <tr>
+              <th>عدد الجلسات المتبقية</th>
+              <td id="qRemainingSessions">0</td>
+            </tr>
+
+            <tr>
+              <th>عدد الجلسات المحولة مؤقتاً</th><td id="qCount">—</td></tr><tr><th>الرصيد غير المحول</th><td id="qBalance">—</td></tr><tr><th>سعر الخدمة المدفوعة</th>
+              <td id="qPaidAmount">0</td>
+            </tr>
+
+            <tr>
+              <th>طريقة الدفع</th>
+              <td id="qPaymentMethod">—</td>
+            </tr>
+
+            <tr>
+              <th>الأخصائي الأساسي</th>
+              <td id="qOldTherapistName">—</td>
+            </tr>
+
+            <tr>
+              <th>الأخصائي المحول له</th>
+              <td id="qNewTherapistName">—</td>
+            </tr>
+          </table>
+
+          <div class="footer-note">
+            أقر أنا الموقع أدناه بصحة البيانات المذكورة، وأوافق على
+            تحويل العدد المحدد من الجلسات مؤقتاً إلى الأخصائي الموضح أعلاه، ثم استكمال البرنامج مع الأخصائي الأساسي دون تغيير دائم أو رسوم إضافية.
+          </div>
+
+          <div class="sign-row">
+            <div class="sign-box">
+              <span>الاسم /</span>
+              <div class="sign-line"></div>
+            </div>
+
+            <div class="sign-box">
+              <span>التوقيع /</span>
+              <div class="sign-line"></div>
+            </div>
+          </div>
+
+          <div class="notice">
+            * ملاحظة: يتم إبلاغ الأخصائي السابق والأخصائي المحول له من قبل الاستقبال لتنسيق المواعيد.
+          </div>
+
+        </div>
+      </div>
+
       <!-- نموذج تحويل الجلسات إلى مستفيد آخر -->
 
       <div id="patientTransferPaper" class="form-paper hidden">
@@ -1459,8 +1585,9 @@ function toggleFields(){
 
   showElements(
     "therapist-transfer-field",
-    currentForm === "therapistTransfer"
+    (currentForm === "therapistTransfer" || currentForm === "temporaryTransfer")
   );
+  showElements("temporary-transfer-field",currentForm === "temporaryTransfer");
 
   showElements(
     "patient-transfer-field",
@@ -1469,6 +1596,7 @@ function toggleFields(){
 }
 
 function hideAllPapers(){
+  getElement("temporaryTransferPaper").classList.add("hidden");
   getElement("refundPaper").classList.add("hidden");
   getElement("therapistTransferPaper").classList.add("hidden");
   getElement("patientTransferPaper").classList.add("hidden");
@@ -1494,6 +1622,10 @@ function openForm(type){
       "بيانات تحويل الجلسات إلى أخصائي آخر";
   }
 
+  if(type === "temporaryTransfer"){
+    getElement("temporaryTransferPaper").classList.remove("hidden");
+    getElement("panelTitle").innerText = "استمارة تحويل عدد محدد من الجلسات مؤقتاً";
+  }
   if(type === "patientTransfer"){
     getElement("patientTransferPaper").classList.remove("hidden");
     getElement("panelTitle").innerText =
@@ -1634,6 +1766,25 @@ function updateForm(){
   set("tOldTherapistName",val("oldTherapistName"));
   set("tNewTherapistName",val("newTherapistName"));
 
+  set("qPatientName",val("patientName"));
+  set("qNationalId",val("nationalId"));
+  set("qFileNo",val("fileNo"));
+  set("qPhone",val("phone"));
+  set("qDate",today);
+  set("qServiceName",val("serviceName"));
+  set("qInvoiceNo",val("invoiceNo"));
+  set("qTotalSessions",total);
+  set("qUsedSessions",used);
+  set("qRemainingSessions",remaining);
+  set("qPaidAmount",formatAmount(paid));
+  set("qPaymentMethod",method);
+  set("qOldTherapistName",val("oldTherapistName"));
+  set("qNewTherapistName",val("newTherapistName"));
+  const count = num("temporaryCount");
+  const valid = temporaryValid();
+  set("qCount",valid ? count : "—");
+  set("qBalance",valid ? remaining-count : "—");
+  set("temporaryError",currentForm === "temporaryTransfer" && !valid ? "أدخل عدداً صحيحاً ضمن الرصيد واختر أخصائيين مختلفين." : "");
   /* تحويل الجلسات إلى مستفيد */
 
   set("pDonorName",val("patientName"));
@@ -1659,7 +1810,12 @@ function updateForm(){
   set("pPatientTransferType",val("patientTransferType"));
 }
 
+function temporaryValid(){
+ const t=num("totalSessions"),u=num("usedSessions"),c=num("temporaryCount");
+ return [t,u,c].every(Number.isInteger)&&t>0&&u>=0&&c>0&&c<=t-u&&val("oldTherapistName")!=="—"&&val("newTherapistName")!=="—"&&val("oldTherapistName")!==val("newTherapistName");
+}
 function getCurrentPaper(){
+  if(currentForm === "temporaryTransfer") return getElement("temporaryTransferPaper");
   if(currentForm === "refund"){
     return getElement("refundPaper");
   }
@@ -1672,6 +1828,7 @@ function getCurrentPaper(){
 }
 
 function getCurrentTitle(){
+  if(currentForm === "temporaryTransfer") return "استمارة تحويل عدد محدد من الجلسات مؤقتاً";
   if(currentForm === "refund"){
     return "استمارة استرداد";
   }
@@ -1686,6 +1843,7 @@ function getCurrentTitle(){
 /* الطباعة بدون اشتراط إدخال أي بيانات */
 
 function printCurrentForm(){
+  if(currentForm === "temporaryTransfer" && !temporaryValid()){alert("تحقق من عدد الجلسات والأخصائيين قبل الطباعة أو التحميل.");return;}
   updateForm();
 
   setTimeout(() => {
@@ -1713,6 +1871,7 @@ async function waitForImages(element){
 /* تحميل PDF بدون اشتراط إدخال أي بيانات */
 
 async function downloadPDF(){
+  if(currentForm === "temporaryTransfer" && !temporaryValid()){alert("تحقق من عدد الجلسات والأخصائيين قبل الطباعة أو التحميل.");return;}
   updateForm();
 
   const element = getCurrentPaper();
